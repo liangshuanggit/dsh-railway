@@ -11,6 +11,8 @@ llm-pi-ai:
       models:
         - id: deepseek-ai/DeepSeek-V4.1-Flash-1214
           name: Sybil DeepSeek V4.1 Flash 1214
+          contextWindow: 262144
+          maxTokens: 65536
     agnes:
       api: openai-completions
       baseURL: https://apihub.agnes-ai.com/v1
@@ -18,6 +20,8 @@ llm-pi-ai:
       models:
         - id: agnes-3.0-flash
           name: Agnes 3.0 Flash
+          contextWindow: 262144
+          maxTokens: 65536
     qiniu:
       api: openai-completions
       baseURL: https://api.qnaigc.com/v1
@@ -25,6 +29,8 @@ llm-pi-ai:
       models:
         - id: qiniu/conatus-free
           name: Qiniu Conatus
+          contextWindow: 1000000
+          maxTokens: 65536
 agent-default-model:
   provider: sybil
   model: deepseek-ai/DeepSeek-V4.1-Flash-1214
