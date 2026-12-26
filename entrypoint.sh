@@ -30,12 +30,13 @@ agent-default-model:
   model: deepseek-ai/DeepSeek-V4.1-Flash-1214
 YAML
 cd /app/workspace
+: > /app/dsh.log
 (
   while true; do
     if [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
-      dsh --profile web --no-open --host 127.0.0.1 --port 3080 --public-url "https://$RAILWAY_PUBLIC_DOMAIN/" --trusted-host "$RAILWAY_PUBLIC_DOMAIN" 2>&1 | sed -u 's/token=[A-Za-z0-9_-]*/token=REDACTED/g' | tee -a /app/dsh.log
+      dsh --profile web --no-open --host 127.0.0.1 --port 3080 --public-url "https://$RAILWAY_PUBLIC_DOMAIN/" --trusted-host "$RAILWAY_PUBLIC_DOMAIN" >> /app/dsh.log 2>&1
     else
-      dsh --profile web --no-open --host 127.0.0.1 --port 3080 2>&1 | sed -u 's/token=[A-Za-z0-9_-]*/token=REDACTED/g' | tee -a /app/dsh.log
+      dsh --profile web --no-open --host 127.0.0.1 --port 3080 >> /app/dsh.log 2>&1
     fi
     echo "dsh exited, restarting in 2s"
     sleep 2
