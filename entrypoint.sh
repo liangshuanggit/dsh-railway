@@ -16,7 +16,7 @@ agent-default-model:
   model: qiniu/conatus-free
 YAML
 cd /app/workspace
-HOST_IP=$(hostname -i | awk '{print $1}')
+HOST_IP=$(hostname -I | tr ' ' '\n' | grep -E '^[0-9]+\.' | head -1); [ -n "$HOST_IP" ] || HOST_IP=$(hostname -i | awk '{print $1}')
 PORT="${PORT:-3080}"
 if [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
   exec dsh --profile web --no-open --host "$HOST_IP" --port "$PORT" --public-url "https://$RAILWAY_PUBLIC_DOMAIN/" --trusted-host "$RAILWAY_PUBLIC_DOMAIN"
