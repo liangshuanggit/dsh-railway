@@ -1,6 +1,14 @@
 #!/bin/sh
 set -eu
+# Persistent volume at /data: sessions (DSH_HOME) and workspace survive redeploys.
+mkdir -p /data/.dsh /data/workspace
+if [ ! -e /data/.dsh/.seeded ]; then cp -a /app/dsh-seed/. /data/.dsh/ 2>/dev/null || true; touch /data/.dsh/.seeded; fi
+if [ ! -e /data/workspace/.seeded ]; then cp -a /app/workspace-seed/. /data/workspace/ 2>/dev/null || true; touch /data/workspace/.seeded; fi
+rm -rf /app/.dsh /app/workspace
+ln -s /data/.dsh /app/.dsh
+ln -s /data/workspace /app/workspace
 mkdir -p "$DSH_HOME" /app/workspace
+count=$(cat /data/boot-count 2>/dev/null || echo 0); count=$((count+1)); echo "$count" > /data/boot-count; echo "PERSIST-BOOT-COUNT=$count"
 cat > "$DSH_HOME/settings.yaml" <<'YAML'
 llm-pi-ai:
   providers:
